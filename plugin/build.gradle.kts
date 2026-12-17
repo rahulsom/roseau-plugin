@@ -1,4 +1,5 @@
 import com.adarshr.gradle.testlogger.theme.ThemeType
+import org.gradle.plugin.compatibility.compatibility
 
 plugins {
     `java-gradle-plugin`
@@ -44,6 +45,11 @@ gradlePlugin {
             displayName = "Roseau Plugin"
             description = "Analyzes binary compatibility of Java libraries using Roseau."
             tags.set(mutableSetOf("roseau", "binary-compatibility", "java"))
+            compatibility {
+                features {
+                    configurationCache = true
+                }
+            }
         }
     website.set("https://github.com/rahulsom/roseau-plugin")
     vcsUrl.set("https://github.com/rahulsom/roseau-plugin.git")

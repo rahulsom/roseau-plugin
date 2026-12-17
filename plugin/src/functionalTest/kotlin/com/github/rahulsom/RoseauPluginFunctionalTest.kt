@@ -38,7 +38,7 @@ class RoseauPluginFunctionalTest {
             .build()
     }
 
-    @Test fun `can run task`() {
+    @Test fun `roseau runs with a reused configuration cache`() {
         // Set up the test build
         settingsFile.writeText(
             @Language("kotlin")
@@ -64,12 +64,14 @@ class RoseauPluginFunctionalTest {
         val runner = GradleRunner.create()
         runner.forwardOutput()
         runner.withPluginClasspath()
-        runner.withArguments("roseau")
+        runner.withArguments("roseau", "--configuration-cache", "--configuration-cache-problems=fail")
         runner.withProjectDir(projectDir)
-        val result = runner.build()
+        val firstRun = runner.build()
+        assertThat(firstRun.output).contains("Configuration cache entry stored.")
 
-        // Verify the result
-        assertThat(result.output)
+        val secondRun = runner.build()
+        assertThat(secondRun.output)
+            .contains("Configuration cache entry reused.")
             .contains("Breaking Changes found:")
             .contains("1 (1 binary-breaking, 1 source-breaking)")
             .contains("✗ com.github.rahulsom.nothing.java.Foo TYPE_REMOVED")
